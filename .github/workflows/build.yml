@@ -1,4 +1,4 @@
-name: Build M5StickS3 Bin
+name: Build M5StickS3 Merged Bin
 
 on:
   push:
@@ -28,8 +28,13 @@ jobs:
             --output-dir build \
             QuakePortal
 
-      - name: Upload .bin artifact
+      - name: Verify merged.bin exists
+        run: ls -la build/
+
+      - name: Upload merged .bin artifact
         uses: actions/upload-artifact@v4
         with:
-          name: QuakePortal-M5StickS3-bin
-          path: build/QuakePortal.ino.bin
+          name: QuakePortal-M5StickS3-merged
+          path: |
+            build/QuakePortal.ino.merged.bin
+            build/QuakePortal.ino.bin
